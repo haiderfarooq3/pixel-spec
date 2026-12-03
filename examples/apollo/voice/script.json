@@ -1,0 +1,135 @@
+{
+ "lead": 0.3,
+ "tail": 1.3,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This 70-pound box helped land the first people on the Moon.",
+   "say": "This seventy-pound box helped land the first people on the Moon.",
+   "keys": [
+    "70-pound",
+    "Moon"
+   ],
+   "after": 0.25,
+   "file": "hook.wav"
+  },
+  {
+   "id": "meet",
+   "text": "Meet the Apollo Guidance Computer, designed at MIT.",
+   "say": "Meet the Apollo Guidance Computer, designed at M.I.T.",
+   "keys": [
+    "Apollo",
+    "MIT"
+   ],
+   "after": 0.25,
+   "file": "meet.wav"
+  },
+  {
+   "id": "clock",
+   "text": "Its clock ticked about a million times a second.",
+   "keys": [
+    "million"
+   ],
+   "after": 0.25,
+   "file": "clock.wav"
+  },
+  {
+   "id": "ram",
+   "text": "Its working memory held just 2,048 words.",
+   "say": "Its working memory held just two thousand forty-eight words.",
+   "keys": [
+    "2,048"
+   ],
+   "after": 0.2,
+   "file": "ram.wav"
+  },
+  {
+   "id": "rope",
+   "text": "Its programs lived in 36,864 words of rope memory.",
+   "say": "Its programs lived in thirty-six thousand, eight hundred sixty-four words of rope memory.",
+   "keys": [
+    "36,864",
+    "rope"
+   ],
+   "after": 0.25,
+   "file": "rope.wav"
+  },
+  {
+   "id": "woven",
+   "text": "And that rope was woven by hand, mostly by women near Boston.",
+   "keys": [
+    "hand",
+    "women"
+   ],
+   "after": 0.25,
+   "file": "woven.wav"
+  },
+  {
+   "id": "bits",
+   "text": "A wire through a tiny magnetic ring was a 1. A wire around it was a 0.",
+   "say": "A wire through a tiny magnetic ring was a one. A wire around it was a zero.",
+   "keys": [
+    "through",
+    "1",
+    "around",
+    "0"
+   ],
+   "after": 0.3,
+   "file": "bits.wav"
+  },
+  {
+   "id": "dsky",
+   "text": "The crew talked to it on a keypad, typing a verb and a noun.",
+   "keys": [
+    "keypad",
+    "verb",
+    "noun"
+   ],
+   "after": 0.3,
+   "file": "dsky.wav"
+  },
+  {
+   "id": "alarm",
+   "text": "Then, during the Apollo 11 landing, it flashed alarms: 1202. 1201.",
+   "say": "Then, during the Apollo eleven landing, it flashed alarms. Twelve oh two. Twelve oh one.",
+   "keys": [
+    "alarms",
+    "1202",
+    "1201"
+   ],
+   "after": 0.25,
+   "file": "alarm.wav"
+  },
+  {
+   "id": "overload",
+   "text": "It was overloaded. So it dropped its low-priority jobs and kept the landing going.",
+   "keys": [
+    "overloaded",
+    "dropped",
+    "landing"
+   ],
+   "after": 0.25,
+   "file": "overload.wav"
+  },
+  {
+   "id": "landed",
+   "text": "Minutes later, Eagle touched down.",
+   "keys": [
+    "Eagle",
+    "down"
+   ],
+   "after": 0.3,
+   "file": "landed.wav"
+  },
+  {
+   "id": "close",
+   "text": "All with about 4 kilobytes of working memory.",
+   "say": "All with about four kilobytes of working memory.",
+   "keys": [
+    "4",
+    "kilobytes"
+   ],
+   "file": "close.wav"
+  }
+ ]
+}

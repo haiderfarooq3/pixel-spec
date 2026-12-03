@@ -1,0 +1,34 @@
+{
+ "lead": 0.3,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "open",
+   "text": "Meet Blip, a tiny weather station.",
+   "keys": [
+    "Blip",
+    "weather"
+   ],
+   "after": 0.25,
+   "file": "open.wav"
+  },
+  {
+   "id": "sense",
+   "text": "It checks the air 60 times a minute.",
+   "say": "It checks the air sixty times a minute.",
+   "keys": [
+    "60"
+   ],
+   "after": 0.25,
+   "file": "sense.wav"
+  },
+  {
+   "id": "battery",
+   "text": "And one charge lasts a whole week.",
+   "keys": [
+    "week"
+   ],
+   "file": "battery.wav"
+  }
+ ]
+}
