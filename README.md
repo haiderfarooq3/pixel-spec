@@ -8,6 +8,8 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 Demo (46 s, made with this skill): "The 70-pound computer that helped land Apollo 11", https://youtube.com/shorts/kPQ42btJ1Pg
 
+Write-up: [pixel-spec: a free Claude Code skill that makes retro pixel explainer videos in code](https://haiderfarooq.dev/blog/pixel-spec-retro-explainer-videos-in-code). How it works, what is new for pixel art, and what it still can't do.
+
 A 10 second clip is in [docs/demo.mp4](docs/demo.mp4). The full example is in [examples/apollo](examples/apollo).
 
 ## What you get
