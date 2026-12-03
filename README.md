@@ -75,7 +75,7 @@ See [SKILL.md](SKILL.md) for the whole kit and [examples/apollo/story.js](exampl
 
 ## Tested on
 
-- Windows 11, Intel Iris Xe, Node 26: about 19 ms a frame on the GPU (ANGLE/D3D11, 3 workers). The 46 s example exports in about 45 seconds per format, and the whole shot sheet renders in under 3 seconds.
+- Windows 11, Intel Iris Xe, Node 24 and 26: 18 to 25 ms a frame on the GPU (ANGLE/D3D11, 3 workers). The 46 s example exports in 45 to 50 seconds per format, a shot sheet of all 12 shots renders in about 3 seconds, and check takes about 5 seconds.
 - macOS: Chromium uses Metal. Headless WebGL may fall back to software rendering, which is correct but slower. `doctor` tells you which one you got.
 - On Windows, if `python` doesn't have kokoro-onnx, point `KOKORO_PY` at one that does.
 
