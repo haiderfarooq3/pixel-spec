@@ -6,7 +6,9 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 ![12 shots from the example video](docs/strip.jpg)
 
-Example (46 s, made with this skill): "The computer that landed on the Moon", about the Apollo Guidance Computer. A 10 second clip is in [docs/demo.mp4](docs/demo.mp4).
+Demo (46 s, made with this skill): "The 70-pound computer that helped land Apollo 11", https://youtube.com/shorts/kPQ42btJ1Pg
+
+A 10 second clip is in [docs/demo.mp4](docs/demo.mp4). The full example is in [examples/apollo](examples/apollo).
 
 ## What you get
 
