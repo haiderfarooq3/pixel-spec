@@ -2,7 +2,7 @@
 
 Narrated pixel-retro spec explainer videos, drawn entirely in code. A 3D object lit like a product photo floats over pixel-art backgrounds, with retro UI windows, big pixel numbers, exploded views with leader lines, a gauge, VS spec cards and a pixel hand cursor. The key word in every caption pops into an orange box the moment it's spoken.
 
-It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Everything runs on your own computer: three.js builds each shot, headless Chromium renders it, Kokoro speaks the script, whisper.cpp times every word, and ffmpeg makes the MP4.
+It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Everything runs on your own computer: three.js builds each shot, headless Chromium renders it, Phonon (a small voice model) speaks the script, whisper.cpp times every word, and ffmpeg makes the MP4.
 
 ![12 shots from the example video](docs/strip.jpg)
 
@@ -29,14 +29,14 @@ git clone https://github.com/haiderfarooq3/pixel-spec ~/.claude/skills/pixel-spe
 cd ~/.claude/skills/pixel-spec
 npm install
 npx playwright install chromium
-pip install kokoro-onnx soundfile
+node bin/pixel-spec.mjs voice --setup
 ```
 
-Then get the model files:
+The last line installs the narrator, Phonon, once (free, about 100 MB with its model; it needs Python 3.9 or newer). Then get:
 
-- Kokoro: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) into `~/.cache/kokoro/models/` and `~/.cache/kokoro/voices/` (or set `KOKORO_DIR`)
 - whisper.cpp: `whisper-cli` on your PATH (or `WHISPER_CLI`) and `ggml-base.en.bin` in `~/.cache/whisper/` (or `WHISPER_MODEL`)
 - ffmpeg on your PATH
+- Optional, for the older Kokoro voices and lines that aren't in English: `pip install kokoro-onnx soundfile`, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) into `~/.cache/kokoro/models/` and `~/.cache/kokoro/voices/` (or set `KOKORO_DIR`)
 
 Check it all with:
 
@@ -52,7 +52,7 @@ In Claude Code, ask for it: "make a pixel-spec short about the first pocket calc
 PS="node ~/.claude/skills/pixel-spec/bin/pixel-spec.mjs"
 $PS new pieces/calc                      # copies a 3-shot starter (or --from apollo for the full example)
 # edit pieces/calc/voice/script.json, then:
-$PS voice pieces/calc                    # Kokoro voice + whisper.cpp word times
+$PS voice pieces/calc                    # Phonon voice + whisper.cpp word times
 # write pieces/calc/story.js (one scene per line), then:
 $PS still pieces/calc shots sheet.png --scale 0.2 --cols 7
 $PS check pieces/calc
@@ -77,11 +77,23 @@ scenes.ram = (S) => { // "Its working memory held just 2,048 words."
 
 See [SKILL.md](SKILL.md) for the whole kit and [examples/apollo/story.js](examples/apollo/story.js) for a complete 12-shot piece with its sources.
 
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles` (the default here): drops low and comes back up. For stories, twists, how things work
+- `Preston`: low, steady, clear. For facts, numbers, news, documentary
+- `Juniper`: a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
+
 ## Tested on
 
 - Windows 11, Intel Iris Xe, Node 24 and 26: 18 to 25 ms a frame on the GPU (ANGLE/D3D11, 3 workers). The 46 s example exports in 45 to 50 seconds per format, a shot sheet of all 12 shots renders in about 3 seconds, and check takes about 5 seconds.
 - macOS: Chromium uses Metal. Headless WebGL may fall back to software rendering, which is correct but slower. `doctor` tells you which one you got.
-- On Windows, if `python` doesn't have kokoro-onnx, point `KOKORO_PY` at one that does.
+- For the Kokoro voices on Windows: if `python` doesn't have kokoro-onnx, point `KOKORO_PY` at one that does.
 
 ## License
 

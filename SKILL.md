@@ -1,6 +1,6 @@
 ---
 name: "pixel-spec"
-description: "Make a narrated pixel-retro spec explainer video: a soft-lit 3D hero object over pixel-art backgrounds (night sky with a pixel moon, sliding stripes, blueprint grid, solid panels, a moon surface), retro UI windows with live numbers, big pixel numbers, exploded views with leader-line labels, a gauge, VS spec cards, a pixel hand cursor, a typed terminal line, and bold captions with the key word in an orange box. Free and local: three.js in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a gadget or tech spec explainer, a 'how it works' short about a device or machine, a retro pixel-art tech video, or this pixel-spec style."
+description: "Make a narrated pixel-retro spec explainer video: a soft-lit 3D hero object over pixel-art backgrounds (night sky with a pixel moon, sliding stripes, blueprint grid, solid panels, a moon surface), retro UI windows with live numbers, big pixel numbers, exploded views with leader-line labels, a gauge, VS spec cards, a pixel hand cursor, a typed terminal line, and bold captions with the key word in an orange box. Free and local: three.js in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a gadget or tech spec explainer, a 'how it works' short about a device or machine, a retro pixel-art tech video, or this pixel-spec style."
 argument-hint: "[topic or object] [9:16 | 16:9]"
 ---
 
@@ -11,20 +11,22 @@ You make 30-60 s explainer videos about a thing: a gadget, a machine, a historic
 Everything runs through `bin/pixel-spec.mjs` in this skill folder. Call it `PS="node <this skill dir>/bin/pixel-spec.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`.
 
 ## 0. Setup check
-`$PS doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, Kokoro (Python + model files) and whether WebGL runs on the GPU. It prints the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$PS doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, the narrator and whether WebGL runs on the GPU. It prints the fix for anything missing. No Phonon yet? `$PS voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Script (facts first)
 - 10-14 lines for a 40-55 s Short (about 3 words a second). Put a number or a surprise in line one.
 - Check every claim against two reliable sources (an encyclopedia plus a museum, agency, university or major publication). Keep the source list as a comment at the top of `story.js`. When sources disagree, cut the claim or use the safer number.
-- Numbers: digits in `text` (they show in the captions), the spoken form in `say` when Kokoro would misread them: `{ "id": "ram", "text": "It held 2,048 words.", "say": "It held two thousand forty-eight words." }`.
+- Numbers: digits in `text` (they show in the captions), the spoken form in `say` when the narrator would misread them: `{ "id": "ram", "text": "It held 2,048 words.", "say": "It held two thousand forty-eight words." }`.
 - `keys` on a line lists the words that get the orange box: `"keys": ["2,048"]`. Without `keys`, words with digits get it.
 - A line id can't be `voice`. Script file: `voice/script.json` = `{ "lead": 0.3, "tail": 1.2, "lines": [{ "id": "hook", "text": "...", "keys": [], "after": 0.25 }] }`.
 
 ## 2. Voice + timing
-`$PS new <project>/pieces/<name>` copies the 3-shot starter (`--from apollo` copies the full worked example). Edit the script, then `$PS voice <piece> [--voice am_michael] [--speed 1.2]`.
-- Kokoro writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
+`$PS new <project>/pieces/<name>` copies the 3-shot starter (`--from apollo` copies the full worked example). Edit the script, then `$PS voice <piece> [--voice Miles] [--speed 1.15]`.
+- The narrator writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
 - Read the `align: N/M words heard` line (aim for 90%+). Reword anything misheard and redo just those lines with `--only id1,id2`.
-- Voices: `am_michael` (default), `am_fenrir`, `bm_george` (British), `af_heart`. Speed 1.15-1.25 suits explainers.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Miles` at speed 1.15: lively and clear for spec explainers. Others: `Preston` (low, steady, clear: facts, numbers, news, documentary), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes
 Write `story.js` in the piece folder: one `scenes.<line id> = (S) => { ... }` per line. Read `examples/apollo/story.js` first: it has 12 shots with two hand-built models (a computer box and a keypad unit), an exploded view, VS cards, a gauge, a clicking cursor and a pixel lander.
